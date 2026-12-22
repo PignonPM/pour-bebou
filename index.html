@@ -878,7 +878,9 @@ html.spectacle { overflow: hidden; }
 .visa.attend .dedicace, .visa.attend .nom { opacity: 0; }
 .visa.signe:not(.posee) .nom { filter: none; }
 .visa.signe:not(.posee) img { visibility: hidden; }
-.visa.signe .dedicace { animation: entrer .9s var(--doux) var(--r, 0ms) both; }
+.visa.signe .dedicace:not(.deux-temps), .visa.signe .dedicace > span { animation: entrer .9s var(--doux) var(--r, 0ms) both; }
+.dedicace .amorce { display: inline-block; }
+.visa.signe .dedicace > .bloc { animation-delay: calc(var(--r, 0ms) + 1250ms); }
 .visa.posee .nom { animation: illuminer 1.1s ease-out both; }
 .visa.posee .nom::after { animation: reflet-signature 6s ease-in-out .5s infinite both; }
 @keyframes illuminer {
@@ -1543,14 +1545,14 @@ noscript p { max-width: 30rem; margin: 3rem auto; padding: 0 1.25rem; }
   function visa() {
     var F = T.final, coupe = /^(.+?[,;:!?…])\s+(.+)$/.exec(F.mot || "");
     return '<div class="visa' + (calme ? "" : " attend") + '">' +
-      (F.mot ? '<p class="dedicace">' + (coupe ? esc(coupe[1]) + ' <span class="bloc">' + esc(coupe[2]) + "</span>" : esc(F.mot)) + "</p>" : "") +
+      (F.mot ? '<p class="dedicace' + (coupe ? " deux-temps" : "") + '">' + (coupe ? '<span class="amorce">' + esc(coupe[1]) + '</span> <span class="bloc">' + esc(coupe[2]) + "</span>" : esc(F.mot)) + "</p>" : "") +
       '<p class="signature"><span class="sr-only">' + esc("Signé " + CONFIG.de + ".") + '</span><span class="nom" aria-hidden="true" style="--signature:url(' + SIGNATURE.image + ')"><img src="' + SIGNATURE.image + '" width="' + SIGNATURE.l + '" height="' + SIGNATURE.h + '" alt=""></span></p></div>';
   }
   /* Trois temps : le tampon tombe sur le projet ; puis, quand le bas de la page est à l'écran, le mot paraît et la signature s'écrit ; la date et les liens viennent en dernier. */
   function signer(planche) {
     var tampon = planche.querySelector(".tampon.attend"), v = planche.querySelector(".visa.attend"), suite = planche.querySelector(".actions.attend");
     if (!v) return;
-    var pose = performance.now();
+    var pose = performance.now(), PHRASE = v.querySelector(".deux-temps") ? 2350 : 1100;   // le temps de lire la phrase avant que la plume ne signe
     function liberer() {
       if (!suite || !suite.classList.contains("attend")) return;
       suite.classList.remove("attend");
@@ -1562,14 +1564,14 @@ noscript p { max-width: 30rem; margin: 3rem auto; padding: 0 1.25rem; }
       tampon.classList.add("tombe");
       setTimeout(function () { if (tampon.isConnected) { var c = centre(tampon); etinceler(c.x, c.y, 16); } }, 280);
     }, 900);
-    setTimeout(liberer, 9000);   // filet de sécurité : si la signature n'arrive jamais à l'écran, les boutons se montrent quand même
+    setTimeout(liberer, 10500);   // filet de sécurité : si la signature n'arrive jamais à l'écran, les boutons se montrent quand même
     function partir() {
       var retard = Math.round(Math.max(0, 2000 - (performance.now() - pose)));
       v.style.setProperty("--r", retard + "ms");
       v.classList.remove("attend");
       v.classList.add("signe");
-      setTimeout(ecrire, retard + 1100);
-      setTimeout(liberer, retard + 1100 + SIGNATURE.duree + 500);
+      setTimeout(ecrire, retard + PHRASE);
+      setTimeout(liberer, retard + PHRASE + SIGNATURE.duree + 500);
     }
     /* La plume suit le vrai chemin des traits et découvre l'or à mesure, dans une traînée de paillettes ; une fois posée, la signature s'illumine puis scintille. */
     function ecrire() {
