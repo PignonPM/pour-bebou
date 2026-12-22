@@ -706,7 +706,7 @@ html.spectacle { overflow: hidden; }
 .quitte .plan, .quitte .tresor { visibility: hidden; }
 /* Des questions au paquet : la boîte se dessine autour du plan, puis se referme sur lui */
 .pli { fill: none; stroke: var(--trait); stroke-width: 1.1; }
-.planche.range { animation: none; }
+.planche.continue:not(.quitte):not(.sortie) { animation: none; }
 .range .flotte { animation-play-state: paused; }
 .range .dedans { opacity: 1; animation: arriver .3s ease-out .2s both; }
 .range .lueur { opacity: .7; }
@@ -721,7 +721,6 @@ html.spectacle { overflow: hidden; }
 /* De l'accueil à la présentation : la même boîte, qui glisse ; le reste arrive une fois qu'elle est passée */
 .depart { width: min(52vw, 12rem); margin: 0 auto 1.5rem; transform-origin: 0 0; }
 .depart .boite.petite { width: 100%; margin: 0; }
-.planche.glisse:not(.quitte), .planche.deploie:not(.quitte) { animation: none; }
 .glisse .depart { will-change: transform; }
 .glisse .flotte { animation-delay: 1.15s; }
 .glisse .entre { animation-delay: calc(640ms + var(--e, 0) * 95ms); }
@@ -738,7 +737,7 @@ html.spectacle { overflow: hidden; }
 .fils { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; fill: none; stroke: var(--or); }
 .deploie .entre { animation-delay: calc(340ms + var(--e, 0) * 85ms); }
 .deploie .plan .trace { --retard: 1420ms; }
-.deploie .plan .trace .axe { animation: none; }
+.continue .plan .trace .axe { animation: none; }
 .deploie .plan .trace .repere { animation-delay: 1.5s; }
 .sans-axes .axe { visibility: hidden; }
 /* Du paquet au résultat : le dessin voyage seul, la carte se forme autour de lui */
@@ -1196,6 +1195,7 @@ noscript p { max-width: 30rem; margin: 3rem auto; padding: 0 1.25rem; }
     if (opts.retour) p.classList.add("retour");
     if (opts.lance) p.classList.add("lance");
     if (opts.classe) p.classList.add(opts.classe);
+    if (/^(glisse|deploie|range)$/.test(opts.classe || "")) p.classList.add("continue");   // reste après le passage : la planche ne rejoue pas son arrivée
     Array.prototype.forEach.call(p.querySelectorAll(".trace"), function (g) {
       Array.prototype.forEach.call(g.querySelectorAll(".t"), function (el, i) { el.style.setProperty("--i", i); });
     });
