@@ -20,7 +20,7 @@ const CONFIG = {
       note: "Noël 2026, pièce unique",
       devise: ["Luxe", "Calme", "Volupté"],
       appel: "Appuie pour ouvrir",
-      cote: "1 week-end"
+      cote: "un week-end"
     },
     lancement: { invite: "Touche l'écran pour commencer" },
     intro: {
@@ -31,7 +31,7 @@ const CONFIG = {
     question: { retour: "Question précédente" },
     revelation: {
       titre: "Prête à l'ouvrir ?",
-      texte: "Six réponses, et un projet est sorti du lot. À toi l'honneur.",
+      texte: "Six réponses, et un projet est sorti du lot. À\u00A0toi\u00A0l'honneur.",
       bouton: "Ouvrir la boîte",
       retour: "Revoir mes réponses"
     },
@@ -43,7 +43,8 @@ const CONFIG = {
       autres: "Les projets mentionnés",
       choisirAutre: "Je préfère celui-ci",
       archi: "L'œil de l'archi",
-      refaire: "Rejouer le concours"
+      refaire: "Rejouer le concours",
+      etoiles: "cinq étoiles"   // ajouté à la formule dans la liste ; sur la carte du lauréat, les étoiles sont dessinées
     },
     remarques: {
       voulaitDeux: "Tu penchais pour deux nuits : ici c'est une seule, mais quelle nuit.",
@@ -68,14 +69,12 @@ const CONFIG = {
     client: "Maître d'ouvrage : Manon",
     intro: ["Avis de concours", "Objet : règlement"],
     revelation: ["Concours", "Objet : délibération"],
-    resultat: ["Rendu", "Objet : projet lauréat"],
-    final: ["Bon pour exécution", "Objet : planning"]
+    resultat: ["Rendu", "Objet : lauréat"]
   },
 
   questions: [
     {
       titre: "Une nuit ou deux ?",
-      objet: "Objet : programme",
       reponses: [
         { texte: "Une seule, pour le luxe ultime", nuits: 1, tags: { "une-nuit-luxe": 1 } },
         { texte: "Deux, pour une vraie coupure", nuits: 2, tags: { "deux-nuits": 1.5 } }
@@ -83,7 +82,6 @@ const CONFIG = {
     },
     {
       titre: "Quel style, côté murs ?",
-      objet: "Objet : parti architectural",
       reponses: [
         { texte: "Rustique : le confort de la pierre", tags: { "pierre": 1 } },
         { texte: "Années folles : l'élégance Art déco", tags: { "artdeco": 1 } }
@@ -91,15 +89,13 @@ const CONFIG = {
     },
     {
       titre: "On part loin ?",
-      objet: "Objet : plan d'accès",
       reponses: [
         { texte: "Non, on reste à Paris", tags: { "paris": 2 } },
         { texte: "Un peu de trajet, mais pas trop", tags: { "escapade": 1 } }
       ]
     },
     {
-      titre: "Dimanche matin, tu es où ?",
-      objet: "Objet : orientation",
+      titre: "Dimanche\u00A0matin, tu\u00A0es\u00A0où ?",
       reponses: [
         { texte: "Au bord de l'eau, en peignoir", tags: { "eau": 1 } },
         { texte: "Dehors, les mains dans les poches", tags: { "dehors": 1 } },
@@ -108,17 +104,15 @@ const CONFIG = {
     },
     {
       titre: "Et le samedi soir ?",
-      objet: "Objet : éclairage",
       reponses: [
         { texte: "Au calme, sans personne autour", tags: { "silence": 1 } },
         { texte: "À table, pour un grand dîner", tags: { "table": 1 } },
-        { texte: "Dans les vieilles rues, bras\u00A0dessus\u00A0bras\u00A0dessous", tags: { "ruelle": 1 } },
+        { texte: "Dans les vieilles\u00A0rues, bras\u00A0dessus\u00A0bras\u00A0dessous", tags: { "ruelle": 1 } },
         { texte: "En ville, un verre à la main", tags: { "ville": 1 } }
       ]
     },
     {
       titre: "Déformation professionnelle : devant un bâtiment reconverti…",
-      objet: "Objet : avis de l'archi",
       reponses: [
         { texte: "Tu cherches ce qui est d'origine", tags: { "origine": 1 } },
         { texte: "Tu juges la reconversion, détail par détail", tags: { "reconversion": 1 } },
@@ -180,7 +174,7 @@ const CONFIG = {
       id: "augerville",
       nom: "Château d'Augerville",
       lieu: "Loiret, à 1 h 15 de Paris",
-      formule: "Une nuit, cinq étoiles",
+      formule: "Une nuit",
       nuits: 1,
       etoiles: 5,
       illustration: "chateau",
@@ -204,7 +198,7 @@ const CONFIG = {
       id: "lille",
       nom: "L'Hermitage Gantois",
       lieu: "Lille, à 1 h 04 en TGV",
-      formule: "Une nuit, cinq étoiles",
+      formule: "Une nuit",
       nuits: 1,
       etoiles: 5,
       illustration: "hospice",
@@ -229,7 +223,7 @@ const CONFIG = {
       id: "molitor",
       nom: "Molitor",
       lieu: "Paris 16e",
-      formule: "Une nuit, cinq étoiles",
+      formule: "Une nuit",
       nuits: 1,
       etoiles: 5,
       illustration: "paquebot",
@@ -254,7 +248,7 @@ const CONFIG = {
       id: "boutet",
       nom: "Boutet Bastille",
       lieu: "Paris 11e",
-      formule: "Une nuit, cinq étoiles",
+      formule: "Une nuit",
       nuits: 1,
       etoiles: 5,
       illustration: "manufacture",
@@ -350,7 +344,7 @@ body::before {
 body[data-fond="noir"]::before { opacity: 0; }
 @keyframes voiles { to { transform: translate3d(7%, 5%, 0) scale(1.12); } }
 #ciel { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
-#scene { position: relative; z-index: 1; }
+#scene { position: relative; z-index: 1; overflow-x: clip; }
 #eclair {
   position: fixed; left: 50%; top: var(--y, 50%); z-index: 3; pointer-events: none; opacity: 0;
   width: 260vmax; height: 260vmax; margin: -130vmax 0 0 -130vmax; border-radius: 50%;
@@ -392,7 +386,8 @@ h2::after {
 @keyframes tirer { from { transform: scaleX(0); } }
 @keyframes tirerV { from { transform: scaleY(0); } }
 h3 { font-size: 1.75rem; font-weight: 600; line-height: 1.1; }
-p { margin: 0 0 .875rem; }
+h2, h3, .reponse span { text-wrap: balance; }
+p { margin: 0 0 .875rem; text-wrap: pretty; }
 sup { font-size: .65em; line-height: 0; }
 .main { font-family: var(--main); color: var(--cote); }
 [data-focus]:focus { outline: none; }
@@ -482,7 +477,7 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
 }
 
 .cartouche {
-  display: grid; grid-template-columns: 1.45fr 1fr;
+  display: grid; grid-template-columns: 1.25fr 1fr;
   border: 1px solid var(--trait);
   font-family: var(--main); font-size: .8125rem; line-height: 1.25;
 }
@@ -491,11 +486,50 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
 .cartouche span:nth-last-child(-n+2) { border-bottom: 0; }
 
 /* Avancement des questions : une cote qui se remplit */
-.avance { display: flex; gap: 5px; margin-bottom: 1.25rem; }
+.avance { display: flex; gap: 5px; margin-bottom: -.25rem; }
 .avance span { position: relative; flex: 1; height: 2px; background: rgba(157, 184, 217, .3); }
-.avance .fait { background: var(--or); }
-.avance .ici::after { content: ""; position: absolute; inset: 0; background: var(--or); transform-origin: 0 50%; animation: tirer .7s var(--doux) .3s both; }
-.retour .avance .ici::after { animation: none; }
+.avance span::after { content: ""; position: absolute; inset: 0; background: var(--or); transform: scaleX(0); transform-origin: 0 50%; transition: transform .7s var(--doux); }
+.avance .fait::after, .avance .ici::after { transform: none; }
+.question:not(.suite):not(.retour) .avance .ici::after { animation: tirer .7s var(--doux) .3s both; }
+
+/* Le plan de la chambre : il occupe la place laissée libre sous les réponses, posé en bas, sans bouger d'une question à l'autre ; trop à l'étroit, il s'efface. */
+.question .corps { flex: none; }
+.plan { flex: 1 1 0; min-height: 0; margin: -.75rem 0 clamp(0rem, 100svh - 44rem, 4rem); position: relative; container-type: size; pointer-events: none; }
+.plan svg {
+  position: absolute; left: 0; bottom: 0; width: 100%; height: min(100%, 15.5rem); overflow: visible; transform-origin: 50% 100%;
+  fill: none; stroke: var(--trait); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round;
+}
+@container (max-height: 4.5rem) { .plan svg { display: none; } }
+.plan .loin { stroke: var(--cote); stroke-width: .9; }
+.plan .axe { stroke: var(--or); stroke-width: .8; stroke-dasharray: 11 3 2.5 3; stroke-linecap: butt; opacity: .7; }
+.plan .repere { fill: var(--cote); stroke: none; font: 8.5px var(--main); text-anchor: middle; }
+.plan .mur { fill: var(--trait); stroke-width: .8; }
+.plan .sols { stroke: var(--cote); stroke-width: .6; opacity: .5; }
+.plan .tapis { fill: rgba(18, 40, 75, .55); stroke: var(--cote); stroke-width: .8; }
+.plan .meuble { fill: #17335F; }
+.plan .or { stroke: var(--or); fill: rgba(235, 203, 124, .28); }
+.plan path.or { fill: none; }
+.plan .halo { stroke: none; }
+.plan .lampe { fill: var(--or-clair); stroke: var(--or); }
+.plan .coeur { fill: var(--or); stroke: none; }
+.plan .trace .t { animation-delay: calc(var(--retard, 320ms) + var(--i, 0) * 42ms); animation-duration: 1.05s; }
+.plan .trace .mur, .plan .trace .meuble, .plan .trace .tapis { animation-name: tracer, teinter; animation-duration: 1.05s, 1.5s; animation-fill-mode: forwards, both; }
+.plan .trace .mur { animation-delay: calc(var(--retard, 320ms) + var(--i, 0) * 170ms); }
+.plan .trace .axe { animation: devoiler .9s ease-out .3s both; }
+.plan .trace .axe + .axe { animation-name: devoiler-l; animation-delay: .5s; }
+.plan .trace .repere { animation: arriver .5s ease-out 1.1s both; }
+.plan .trace .halo, .plan .trace .lampe { animation: arriver .7s ease-out both; animation-delay: calc(var(--retard, 320ms) + 180ms + var(--n) * 320ms); }
+.plan .trace .coeur { animation: eclater .6s var(--doux) 2.1s both; transform-box: fill-box; transform-origin: 50% 50%; }
+@keyframes devoiler { from { clip-path: inset(0 -4px 100% -4px); } to { clip-path: inset(0 -4px 0 -4px); } }
+@keyframes devoiler-l { from { clip-path: inset(-4px 100% -4px 0); } to { clip-path: inset(-4px 0 -4px 0); } }
+.plan .efface { animation: s-effacer .35s ease-in both; }
+.corps.sortie { animation: partir .19s ease-in both; pointer-events: none; }
+/* Téléphones peu hauts : on resserre pour garder le plan jusqu'à la dernière question */
+@media (max-height: 720px) {
+  .question h2 { margin-bottom: 1.1rem; }
+  .question .avance { margin-bottom: -.5rem; }
+  .question .reponse { min-height: 3.25rem; padding-top: .5rem; padding-bottom: .5rem; margin-bottom: .6rem; }
+}
 
 /* Seuil : un point de lumière, puis le lancement */
 .seuil { max-width: none; padding: 0; gap: 0; }
@@ -529,9 +563,9 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
 .seuil.part .graine { animation: eclore .45s ease-in both; }
 @keyframes eclore { to { transform: scale(9); opacity: 1; } }
 
-/* Accueil : un carton d'invitation */
-.accueil { text-align: center; padding-top: max(2.75rem, env(safe-area-inset-top)); padding-bottom: max(1.75rem, env(safe-area-inset-bottom)); }
-.accueil .corps { align-items: center; }
+/* Accueil et écran final : un carton d'invitation */
+.accueil, .finale { text-align: center; padding-top: max(2.75rem, env(safe-area-inset-top)); padding-bottom: max(1.75rem, env(safe-area-inset-bottom)); }
+.accueil .corps, .finale .corps { align-items: center; }
 .cadre { position: absolute; inset: .75rem; border: 1px solid rgba(235, 203, 124, .45); pointer-events: none; }
 .cadre::before { content: ""; position: absolute; inset: 4px; border: 1px solid rgba(235, 203, 124, .2); }
 h1 { font: italic 500 clamp(3.25rem, 17.5vw, 4.75rem)/.98 var(--luxe); letter-spacing: -.01em; margin: .4rem 0 1rem; }
@@ -544,20 +578,21 @@ h1 .l { display: inline-block; padding: .08em .16em .14em; margin: -.08em -.16em
 }
 .devise i { flex: none; width: 5px; height: 5px; transform: rotate(45deg); background: var(--or); box-shadow: 0 0 8px rgba(235, 203, 124, .8); }
 .paquet {
+  --boite: min(66vw, 16rem);
   position: relative; flex: 1; width: 100%; padding: 0; background: none; border: 0; cursor: pointer;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
 }
 /* Traits d'axe du plan, qui se croisent sur la boîte */
 .paquet::before, .paquet::after { content: ""; position: absolute; pointer-events: none; opacity: .3; }
 .paquet::before {
-  left: 50%; top: 3%; bottom: 14%; width: 1px;
+  left: 50%; top: 3%; bottom: calc(50% - var(--boite) * .521 + 1.75rem); width: 1px;
   background: repeating-linear-gradient(180deg, var(--or) 0 16px, rgba(235, 203, 124, 0) 16px 21px, var(--or) 21px 24px, rgba(235, 203, 124, 0) 24px 29px);
 }
 .paquet::after {
-  top: 46%; left: -.5rem; right: -.5rem; height: 1px;
+  top: calc(50% - var(--boite) * .012 - 1.5rem); left: -.5rem; right: -.5rem; height: 1px;
   background: repeating-linear-gradient(90deg, var(--or) 0 16px, rgba(235, 203, 124, 0) 16px 21px, var(--or) 21px 24px, rgba(235, 203, 124, 0) 24px 29px);
 }
-.paquet .appel { position: relative; font-family: var(--main); font-size: 1.3rem; color: var(--or); animation: pulser 2.8s ease-in-out infinite; }
+.paquet .appel { position: relative; height: 2rem; font: italic 500 1.5rem/2rem var(--luxe); color: var(--or); animation: pulser 2.8s ease-in-out infinite; }
 .boite { display: block; width: min(66vw, 16rem); height: auto; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .boite.petite { width: min(52vw, 12rem); margin: 0 auto 1.5rem; }
 .boite .face { stroke: var(--trait); stroke-width: 1.5; }
@@ -574,7 +609,7 @@ h1 .l { display: inline-block; padding: .08em .16em .14em; margin: -.08em -.16em
 .boite .etiquette { fill: var(--nuit); stroke: var(--or-clair); stroke-width: 1.1; }
 .boite .oeillet, .boite .coeur { fill: var(--or); }
 .boite .cote-l { stroke: var(--cote); stroke-width: 1; }
-.boite .cote-t { fill: var(--cote); font-family: var(--main); font-size: 13px; }
+.boite .cote-t { fill: var(--cote); font-family: var(--main); font-size: 12px; }
 /* Ce que le couvercle cache : l'intérieur, la lumière et le dessin du lauréat */
 .boite .dedans, .boite .lueur, .boite .faisceau, .boite .fente, .boite .tresor { opacity: 0; }
 .boite .mur.g { fill: #081326; }
@@ -667,6 +702,36 @@ html.spectacle { overflow: hidden; }
   box-shadow: 0 0 24px rgba(235, 203, 124, .8), inset 0 0 24px rgba(235, 203, 124, .5);
 }
 .ecrin.ouvert .onde { animation: onde 1.1s cubic-bezier(.1, .7, .3, 1) both; }
+/* Passages : la planche qui s'en va s'efface par-dessus la suivante, sans la pousser */
+.planche.quitte { position: absolute; top: 0; left: 0; right: 0; z-index: 2; animation: s-effacer .45s ease-out both; pointer-events: none; }
+.question.quitte { animation-duration: .22s; }
+.quitte .plan, .quitte .tresor { visibility: hidden; }
+/* Des questions au paquet : la boîte se dessine autour du plan, puis se referme sur lui */
+.pli { fill: none; stroke: var(--trait); stroke-width: 1.1; }
+.planche.range { animation: none; }
+.range .flotte { animation-play-state: paused; }
+.range .dedans { opacity: 1; animation: arriver .3s ease-out .2s both; }
+.range .lueur { opacity: .7; }
+.range .caisse .t, .range .sol { stroke-dasharray: 1 2; stroke-dashoffset: 1; animation: tracer .5s ease-out .12s forwards, teinter .5s ease-out .12s both; }
+.range .caisse .coeur, .range .caisse .oeillet { animation: arriver .3s ease-out .6s both; }
+.range .couvercle { animation: se-poser .4s cubic-bezier(.45, 0, .8, .55) .96s both; }
+@keyframes se-poser { from { opacity: 0; transform: translateY(-78px) rotate(-7deg); } 35% { opacity: 1; } to { transform: none; } }
+.range .boite { transform-origin: 50% 90%; animation: tasser .45s var(--doux) 1.36s both; }
+@keyframes tasser { from { transform: none; } 25% { transform: scale(1.05, .93); } to { transform: none; } }
+.range .entre { animation-delay: calc(1880ms + var(--e, 0) * 75ms); }
+.range h2::after { animation-delay: 2.2s; }
+/* Du paquet au résultat : le dessin voyage seul, la carte se forme autour de lui */
+.voyage { position: fixed; z-index: 3; pointer-events: none; transform-origin: 0 0; will-change: transform; }
+.voyage svg { animation: refroidir 1.1s ease-in-out both; }
+.voyage .or { animation: refroidir-or 1.1s ease-in-out both; }
+.voyage .loin { animation: refroidir-loin 1.1s ease-in-out both; }
+@keyframes refroidir { from { stroke: var(--or-clair); stroke-width: 2.3; filter: drop-shadow(0 0 5px rgba(255, 242, 207, .95)); } to { filter: drop-shadow(0 0 5px rgba(255, 242, 207, 0)); } }
+@keyframes refroidir-or { from { stroke: #fff; } }
+@keyframes refroidir-loin { from { stroke: var(--or); stroke-width: 1.3; } }
+.dessin.absent { visibility: hidden; }
+.accueille .entre { animation-delay: calc(380ms + var(--e, 0) * 75ms); }
+.accueille .laureat { animation-name: arriver; animation-duration: .8s; }
+
 /* 1. Le texte s'efface et le paquet monte en scène */
 .ouvre .centre > :not(.ecrin), .ouvre .cartouche { animation: s-effacer .35s ease-in both; pointer-events: none; }
 @keyframes s-effacer { to { opacity: 0; } }
@@ -756,11 +821,15 @@ html.spectacle { overflow: hidden; }
 .projet.joker { border: 1.5px dashed var(--or); }
 .resultat .lien { margin-top: .5rem; }
 
-/* Écran final : le tampon tombe sur le projet retenu ; plus bas, le mot paraît puis la signature s'écrit ; les boutons viennent en dernier */
-.choisi { display: flex; align-items: center; gap: .875rem; }
+/* Écran final : le projet retenu, le tampon qui tombe, le mot et la signature au centre ; la date et les liens viennent en dernier, en petit */
+.retenu { width: 100%; }
+.retenu .dessin { width: min(52vw, 13rem); margin: 0 auto .9rem; }
+.finale h2 { font-size: clamp(1.9rem, 8.4vw, 2.3rem); font-weight: 600; margin: 0; padding-bottom: .1em; }
+.finale h2::after { content: none; }
+.finale .lieu { margin: 0; }
 .dates { list-style: none; margin: 0 0 1rem; padding: 0; }
 .tampon {
-  width: max-content; max-width: 100%; margin: .5rem .5rem 1.75rem auto; padding: .5rem .8rem .45rem 1rem;
+  width: max-content; max-width: 100%; margin: 1.35rem auto 0; padding: .5rem .8rem .45rem 1rem;
   border: 2px solid var(--or); border-radius: 3px; outline: 1px solid rgba(235, 203, 124, .6); outline-offset: 3px;
   font-size: .75rem; font-weight: 600; line-height: 1.2; letter-spacing: .22em; text-transform: uppercase; color: var(--or);
   transform: rotate(-5deg); transform-origin: 60% 50%;
@@ -772,13 +841,13 @@ html.spectacle { overflow: hidden; }
   60% { opacity: 1; transform: rotate(-4deg) scale(.95); }
   100% { opacity: 1; transform: rotate(-5deg) scale(1); }
 }
-.visa { margin: 2.75rem 0 2.5rem; }
-.dedicace { font: italic 500 1.45rem/1.25 var(--luxe); color: var(--or-clair); margin: 0; }
-.dedicace .bloc { display: inline-block; }
-.signature { margin: 1.1rem 0 0; line-height: 1; text-align: right; }
+.visa { margin: auto 0; padding: 2.5rem 0 2rem; }
+.dedicace { font: italic 500 clamp(1.6rem, 7.7vw, 2.1rem)/1.15 var(--luxe); color: var(--or-clair); margin: 0; }
+.dedicace .bloc { display: block; }
+.signature { margin: 1.4rem 0 0; line-height: 1; }
 .signature .nom {
-  display: inline-block; padding: .2em .4em .38em .38em; margin: -.1em -.2em -.2em 0;
-  font: 400 4.4rem/1.05 var(--griffe); font-synthesis: none;
+  display: inline-block; padding: .2em .4em .38em .38em; margin: -.1em 0 -.2em;
+  font: 400 clamp(4.6rem, 23vw, 5.6rem)/1.05 var(--griffe); font-synthesis: none;
   color: var(--or);
   transform: rotate(-4deg); transform-origin: 0 100%;
   filter: drop-shadow(0 1px 0 rgba(110, 78, 14, .9)) drop-shadow(0 0 9px rgba(235, 203, 124, .5));
@@ -791,14 +860,25 @@ html.spectacle { overflow: hidden; }
   }
 }
 @media (forced-colors: active) { .signature .nom { background: none; -webkit-text-fill-color: currentColor; filter: none; } }
-.paraphe { display: block; width: 10rem; height: .9rem; margin: -.2rem 0 0 auto; fill: none; stroke: var(--or); stroke-width: 1.5; stroke-linecap: round; }
+.paraphe { display: block; width: 10rem; height: .9rem; margin: -.2rem auto 0; fill: none; stroke: var(--or); stroke-width: 1.5; stroke-linecap: round; }
 .paraphe path { stroke-dasharray: 1 2; stroke-dashoffset: 1; }
 .visa.attend .dedicace, .visa.attend .nom { opacity: 0; }
 .visa.signe .dedicace { animation: entrer .9s var(--doux) var(--r, 0ms) both; }
 .visa.signe .nom { animation: ecrire 1.7s linear calc(var(--r, 0ms) + 1100ms) both, reflet 6s ease-in-out calc(var(--r, 0ms) + 3600ms) infinite both; }
 .visa.signe .paraphe path { animation: tracer .8s ease-out calc(var(--r, 0ms) + 2900ms) forwards; }
 @keyframes ecrire { from { clip-path: inset(-40% 100% -40% -10%); } to { clip-path: inset(-40% -10% -40% -10%); } }
-.actions { display: flex; flex-direction: column; gap: .75rem; }
+.actions h3 { font: italic 500 1.3rem/1.2 var(--luxe); color: var(--or); margin-bottom: .3rem; }
+.actions p { font-size: .9375rem; color: var(--cote); margin: 0 auto .35rem; max-width: 19rem; }
+.actions .dates { text-align: left; }
+.liens { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.75rem; }
+.liens .lien { font-size: .9375rem; }
+@media (max-height: 720px) {
+  .finale { padding-top: 2rem; padding-bottom: 1.25rem; }
+  .retenu .dessin { width: 9rem; margin-bottom: .5rem; }
+  .finale .tampon { margin-top: 1rem; }
+  .finale .visa { padding: 1.6rem 0 1.1rem; }
+  .finale .signature { margin-top: 1rem; }
+}
 .actions.attend { visibility: hidden; }
 .actions.vient { animation: entrer .8s var(--doux) both; }
 
@@ -950,6 +1030,82 @@ noscript p { max-width: 30rem; margin: 3rem auto; padding: 0 1.25rem; }
     var f = DESSINS[nom] || DESSINS.feuille;
     return '<svg viewBox="0 0 320 190" ' + (alt ? 'role="img" aria-label="' + attr(alt) + '"' : 'aria-hidden="true"') + ">" + f() + "</svg>";
   }
+  /* Le plan des questions : une chambre pour deux vue du dessus, qui vaut pour tous les projets. Chaque réponse ajoute une couche. */
+  function m(d) { return '<path class="t meuble" pathLength="1" d="' + d + '"/>'; }
+  function rond(cx, cy, rx, ry, c) { return '<ellipse class="t ' + (c || "meuble") + '" pathLength="1" cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '"/>'; }
+  function carre(x, y, l, h, r, c) { return '<rect class="t ' + (c || "meuble") + '" pathLength="1" x="' + x + '" y="' + y + '" width="' + l + '" height="' + h + '" rx="' + r + '"/>'; }
+  function repere(x, y, s) { return o(x, y, 6.5, "loin") + '<text class="repere" x="' + x + '" y="' + (y + 3) + '">' + s + "</text>"; }
+  var PLAN = [
+    function () {   // la trame : les axes, leurs repères et les cotes
+      return '<path class="axe" d="M33 14V150M122 14V150M287 14V150"/><path class="axe" d="M21 25H298M21 139H298"/>' +
+        repere(33, 7, "1") + repere(122, 7, "2") + repere(287, 7, "3") + repere(14, 25, "A") + repere(14, 139, "B") +
+        t("M27 156H293", "loin") + t("M30 159l6-6M119 159l6-6M284 159l6-6", "loin");
+    },
+    function () {   // les murs, avec la place des portes et des fenêtres
+      return ["M30 46V22H150V28H124V102H120V90H68V86H120V28H36V46Z", "M30 66V142H84V136H36V90H48V86H36V66Z",
+        "M106 142H290V102H284V136H124V124H120V136H106Z", "M255 22H290V62H284V28H255Z", "M190 22H215V28H190Z"]
+        .map(function (d) { return '<path class="t mur" pathLength="1" d="' + d + '"/>'; }).join("");
+    },
+    function () {   // les fenêtres et les portes, avec leur battement
+      return t("M150 22H190M150 25H190M150 28H190") + t("M215 22H255M215 25H255M215 28H255") + t("M30 46V66M33 46V66M36 46V66") + t("M287 62V102M290 62V102") +
+        t("M284 62H264") + t("M264 62A20 20 0 0 0 284 82", "loin") + t("M284 102H264") + t("M264 102A20 20 0 0 1 284 82", "loin") +
+        t("M84 136V114") + t("M84 114A22 22 0 0 1 106 136", "loin") + t("M84 142H106", "loin") +
+        t("M124 124H146") + t("M146 124A22 22 0 0 0 124 102", "loin") + t("M48 86V66") + t("M48 66A20 20 0 0 1 68 86", "loin");
+    },
+    function () {   // les sols : parquet en point de Hongrie dans la chambre, carrelage dans la salle de bains
+      return '<g class="sols">' + serie(124, 16, 10, function (x, i) {
+        var d = ""; for (var y = 28; y <= 128; y += 8) d += "M" + x + " " + (i % 2 ? y : y + 8) + "L" + (x + 16) + " " + (i % 2 ? y + 8 : y);
+        return t(d);
+      }) + t(serie(44, 8, 10, function (x) { return "M" + x + " 28V86"; })) + t(serie(36, 8, 7, function (y) { return "M36 " + y + "H120"; })) + "</g>";
+    },
+    function () {   // les meubles : un grand lit, un salon près de la fenêtre, une baignoire
+      return carre(166, 74, 78, 34, 2, "tapis") + carre(182, 84, 46, 52, 3) + carre(185.5, 122, 18, 10.5, 3) + carre(206.5, 122, 18, 10.5, 3) + t("M182 116H228M182 110H228", "loin") +
+        carre(168, 124, 12, 12, 1) + carre(230, 124, 12, 12, 1) +
+        rond(252, 48, 8.5, 8.5) + carre(228, 41, 13, 14, 4) + carre(263, 41, 13, 14, 4) + t("M231 43.5V52.5M273 43.5V52.5", "loin") +
+        carre(146, 28, 32, 13, 1) + rond(162, 47, 4.5, 4.5) +
+        carre(39, 31, 46, 20, 3) + rond(62, 41, 19, 7) + o(77, 41, 1.2, "loin") +
+        carre(107, 33, 13, 40, 1) + rond(113, 43, 4, 5.5) + rond(113, 63, 4, 5.5) + carre(82, 81.5, 13, 4.5, 1) + rond(88.5, 75, 4.8, 6.5) +
+        carre(36, 97, 13, 34, 1) + t("M42.5 100V128M39 104l7 2M39 110l7 2M39 116l7 2M39 122l7 2", "loin");
+    },
+    function () {   // on s'installe : les lampes s'allument, le bain coule, deux coupes et deux valises
+      return '<defs><radialGradient id="or-lampe"><stop offset="0" stop-color="#FFF2CF" stop-opacity=".95"/><stop offset=".3" stop-color="#EBCB7C" stop-opacity=".5"/><stop offset="1" stop-color="#EBCB7C" stop-opacity="0"/></radialGradient>' +
+        '<clipPath id="chambre"><path d="M124 28H284V136H124Z"/></clipPath><clipPath id="bain"><path d="M36 28H120V86H36Z"/></clipPath></defs>' +
+        '<g clip-path="url(#chambre)">' + [[174, 130, 40, 0], [236, 130, 40, 1], [252, 48, 34, 2]].map(halo).join("") + '</g><g clip-path="url(#bain)">' + halo([62, 41, 40, 3]) + "</g>" +
+        [[174, 130, 0], [236, 130, 1]].map(function (l) { return '<circle class="lampe" style="--n:' + l[2] + '" cx="' + l[0] + '" cy="' + l[1] + '" r="3.6"/>'; }).join("") +
+        o(249, 46, 2.3, "or") + o(255.2, 50, 2.3, "or") +
+        t("M48 39q3.5-2.6 7 0t7 0t7 0M52 44q3.5-2.6 7 0t7 0t7 0", "or") +
+        carre(56, 120, 15, 10, 1.5, "or") + t("M61 120v-2.5h5v2.5", "or") + carre(56, 104, 12, 9, 1.5, "or") + t("M60 104v-2.5h4v2.5", "or") +
+        '<path class="coeur" d="M205 104l-5.6-6a3.4 3.4 0 0 1 5.6-3.9a3.4 3.4 0 0 1 5.6 3.9Z"/>';
+    }
+  ];
+  function halo(l) { return '<circle class="halo" style="--n:' + l[3] + '" fill="url(#or-lampe)" cx="' + l[0] + '" cy="' + l[1] + '" r="' + l[2] + '"/>'; }
+  function planche(i, n, fige) {
+    var de = Math.round(i * PLAN.length / n), a = Math.round((i + 1) * PLAN.length / n);
+    return '<div class="plan" aria-hidden="true"><svg viewBox="4 -2 300 164" preserveAspectRatio="xMidYMax meet">' +
+      PLAN.slice(0, a).map(function (couche, k) { return "<g" + (k >= de && !fige ? ' class="trace"' : "") + ">" + couche() + "</g>"; }).join("") + "</svg></div>";
+  }
+  /* Met le plan en place à l'état de la question i : trace les couches qui manquent, efface celles en trop. */
+  function tracerPlan(svg, i, n) {
+    var voulu = Math.round((i + 1) * PLAN.length / n);
+    Array.prototype.forEach.call(svg.querySelectorAll(".efface"), function (g) { g.remove(); });
+    var ici = svg.children.length, k;
+    for (k = ici; k < voulu; k++) {
+      svg.insertAdjacentHTML("beforeend", '<g class="trace" style="--retard:40ms">' + PLAN[k]() + "</g>");
+      Array.prototype.forEach.call(svg.lastElementChild.querySelectorAll(".t"), function (el, j) { el.style.setProperty("--i", j); });
+    }
+    for (k = ici - 1; k >= voulu; k--) effacer(svg.children[k]);
+  }
+  function effacer(g) { g.classList.add("efface"); setTimeout(function () { g.remove(); }, 400); }
+  /* Sur un petit téléphone, le plan peut changer de taille d'une question à l'autre : il glisse alors vers sa nouvelle place. */
+  function cadrage(svg) { var r = svg.getBoundingClientRect(); return { k: Math.min(r.width / 300, r.height / 164), bas: r.bottom }; }
+  function ajuster(svg, avant) {
+    svg.getAnimations().forEach(function (a) { a.cancel(); });
+    var apres = cadrage(svg);
+    if (!apres.k) return;
+    var k = avant.k / apres.k, dy = avant.bas - apres.bas;
+    if (!avant.k) svg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400 });
+    else if (Math.abs(k - 1) > .004 || Math.abs(dy) > .5) svg.animate([{ transform: "translateY(" + dy + "px) scale(" + k + ")" }, { transform: "none" }], { duration: 560, easing: "cubic-bezier(.22, .8, .3, 1)" });
+  }
   /* Le paquet : une axonométrie, dans le trait des autres dessins. Sous le couvercle attendent l'intérieur, le faisceau et le dessin du lauréat. */
   function ruban(d, u, c) { return '<path class="ruban t' + (c ? " " + c : "") + '" pathLength="1" style="--u:' + u + '" d="' + d + '"/>'; }
   function raies(miroir) {
@@ -1001,7 +1157,7 @@ noscript p { max-width: 30rem; margin: 3rem auto; padding: 0 1.25rem; }
   function etoiles(op) {
     var s = "";
     for (var i = 0; i < (op.etoiles || 0); i++) s += '<span style="--n:' + i + '">' + ETOILE + "</span>";
-    return s ? '<p class="etoiles" aria-hidden="true">' + s + "</p>" : "";
+    return s ? '<p class="etoiles" role="img" aria-label="' + attr(T.resultat.etoiles) + '">' + s + "</p>" : "";
   }
 
   /* ---------- Affichage d'une planche ---------- */
@@ -1012,10 +1168,11 @@ noscript p { max-width: 30rem; margin: 3rem auto; padding: 0 1.25rem; }
   function poser(html, opts) {
     enSortie = null;
     document.body.dataset.fond = opts.fond || "tirage";
-    scene.innerHTML = html;
+    if (opts.garde) { quitter(opts.garde); scene.insertAdjacentHTML("afterbegin", html); } else scene.innerHTML = html;
     var p = scene.firstElementChild;
     if (opts.retour) p.classList.add("retour");
     if (opts.lance) p.classList.add("lance");
+    if (opts.classe) p.classList.add(opts.classe);
     Array.prototype.forEach.call(p.querySelectorAll(".trace"), function (g) {
       Array.prototype.forEach.call(g.querySelectorAll(".t"), function (el, i) { el.style.setProperty("--i", i); });
     });
@@ -1076,30 +1233,119 @@ noscript p { max-width: 30rem; margin: 3rem auto; padding: 0 1.25rem; }
       '<button type="button" class="btn entre" data-action="commencer">' + esc(T.intro.bouton) + "</button>" +
       "</div></div>" + cartouche(CONFIG.cartouche.intro) + "</section>", { fond: "nuit" });
   }
-  function ecranQuestion(i, retour) {
-    etat.ecran = "question"; etat.q = i;
-    var q = CONFIG.questions[i], n = CONFIG.questions.length, choisi = etat.reponses[i], avance = "";
-    for (var k = 0; k < n; k++) avance += '<span class="' + (k < i ? "fait" : k === i ? "ici" : "") + '"></span>';
-    montrer('<section class="planche" aria-labelledby="titre"><div class="corps">' +
-      '<div class="avance entre" aria-hidden="true">' + avance + "</div>" +
-      '<h2 id="titre" class="entre" tabindex="-1" data-focus>' + esc(q.titre) + "</h2>" +
+  function etape(k, i) { return k < i ? "fait" : k === i ? "ici" : ""; }
+  function corpsQuestion(i, retour) {
+    var q = CONFIG.questions[i], choisi = etat.reponses[i];
+    return '<div class="corps' + (retour ? " retour" : "") + '"><h2 id="titre" class="entre" tabindex="-1" data-focus>' + esc(q.titre) + "</h2>" +
       '<div role="group" aria-labelledby="titre">' +
       q.reponses.map(function (r, j) {
         return '<button type="button" class="reponse entre" data-action="repondre" data-r="' + j + '" aria-pressed="' + (choisi === j) + '">' +
           '<span class="case" aria-hidden="true">' + COCHE + "</span><span>" + esc(r.texte) + "</span></button>";
       }).join("") + "</div>" +
-      (i > 0 ? '<button type="button" class="lien entre" data-action="precedente">' + esc(T.question.retour) + "</button>" : "") +
-      "</div>" + cartouche(["Planche " + (i + 1) + " sur " + n, q.objet]) + "</section>", { retour: retour });
+      (i > 0 ? '<button type="button" class="lien entre" data-action="precedente">' + esc(T.question.retour) + "</button>" : "") + "</div>";
   }
-  function ecranRevelation() {
+  function ecranQuestion(i, retour) {
+    etat.ecran = "question"; etat.q = i;
+    var n = CONFIG.questions.length, enPlace = scene.querySelector(".question:not(.sortie)");
+    if (enPlace && !calme) { enchainer(enPlace, i, n, retour); return; }
+    montrer('<section class="planche question" aria-labelledby="titre">' +
+      '<div class="avance entre" role="img" aria-label="Question ' + (i + 1) + " sur " + n + '">' +
+      CONFIG.questions.map(function (q, k) { return '<span class="' + etape(k, i) + '"></span>'; }).join("") + "</div>" +
+      corpsQuestion(i, retour) + planche(i, n, retour) + "</section>", { retour: retour });
+  }
+  /* D'une question à l'autre, la planche reste : seul le texte change, et le plan gagne ou perd une couche sous les yeux. */
+  function enchainer(section, i, n, retour) {
+    var svg = section.querySelector(".plan svg"), avance = section.querySelector(".avance"), ancien = section.querySelector(".corps");
+    section.classList.remove("retour");
+    section.classList.add("suite");
+    avance.setAttribute("aria-label", "Question " + (i + 1) + " sur " + n);
+    Array.prototype.forEach.call(avance.children, function (s, k) { s.className = etape(k, i); });
+    tracerPlan(svg, i, n);
+    ancien.inert = true;
+    ancien.classList.add("sortie");
+    clearTimeout(enSortie);
+    enSortie = setTimeout(function () {
+      enSortie = null;
+      var avant = cadrage(svg);
+      ancien.outerHTML = corpsQuestion(i, retour);
+      Array.prototype.forEach.call(section.querySelectorAll(".corps .entre"), function (el, k) { el.style.setProperty("--e", k); });
+      window.scrollTo(0, 0);
+      section.querySelector("[data-focus]").focus({ preventScroll: true });
+      ajuster(svg, avant);
+    }, 190);
+  }
+  /* ---------- Passages : un même dessin conduit l'œil d'un écran à l'autre ---------- */
+  /* La planche qui s'en va reste un instant par-dessus la nouvelle, le temps de s'effacer. */
+  function quitter(p) {
+    p.classList.add("quitte");
+    p.inert = true;
+    Array.prototype.forEach.call(p.querySelectorAll("#titre"), function (e) { e.removeAttribute("id"); });
+    setTimeout(function () { p.remove(); }, 700);
+  }
+  /* Le plan des questions se replie là où il est, la boîte se dessine autour, il s'y range, le couvercle se pose et la boîte monte à sa place. */
+  function ranger(p, plan, vu) {
+    var b = p.querySelector(".boite"), ecrin = p.querySelector(".ecrin"), r = b.getBoundingClientRect(), u = r.width / 240, k = Math.min(vu.width / 300, vu.height / 164);
+    var dy = Math.min(vu.bottom - 80 * k - (r.top + 137 * u), hauteur() - 8 - (r.top + 236 * u));
+    var g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    g.setAttribute("class", "plan pli");
+    g.innerHTML = plan.innerHTML;
+    Array.prototype.forEach.call(g.children, function (c) { c.removeAttribute("class"); });
+    b.insertBefore(g, b.querySelector(".caisse"));
+    var a = k / u, x = (vu.left + (vu.width - 300 * k) / 2 - 4 * k - r.left) / u, y = (vu.bottom - 162 * k - r.top - dy) / u;
+    function pose(h) { return "matrix(.2423, .1212, -.2423, .1212, 101.1, " + (h - 29.3) + ")"; }   // à plat, dans la perspective de la boîte, à la hauteur h
+    verrou = true;
+    g.animate([
+      { transform: "matrix(" + [a, 0, 0, a, x, y].join(",") + ")", opacity: 1, easing: "cubic-bezier(.45, 0, .25, 1)" },
+      { transform: pose(106), opacity: 1, offset: 0.64, easing: "cubic-bezier(.5, 0, .85, .6)" },
+      { transform: pose(168), opacity: 1, offset: 0.93 },
+      { transform: pose(186), opacity: 0 }
+    ], { duration: 1100, delay: 40, fill: "both" });
+    g.firstElementChild.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: "forwards" });
+    ecrin.animate([{ transform: "translateY(" + dy + "px)" }, { transform: "none" }], { duration: 740, delay: 1440, easing: "cubic-bezier(.45, 0, .15, 1)", fill: "backwards" });
+    setTimeout(function () {
+      g.remove();
+      var n = b.getBoundingClientRect();
+      if (b.isConnected) etinceler(n.left + n.width / 2, n.top + n.height * 0.5, 18);
+    }, 1360);
+    setTimeout(function () { verrou = false; }, 2190);
+    setTimeout(function () { p.classList.remove("range"); }, 3300);
+  }
+  /* Le dessin sorti de la boîte glisse jusqu'à sa place sur la carte : le même trait du début à la fin. */
+  function rejoindre(ancienne, repere) {
+    var de = repere.getBoundingClientRect(), op = etat.classement[0];
+    ecranResultat(false, ancienne);
+    var place = scene.querySelector(".laureat .dessin"), vers = place.getBoundingClientRect(), v = document.createElement("div");
+    v.className = "dessin voyage";
+    v.setAttribute("aria-hidden", "true");
+    v.style.left = vers.left + "px"; v.style.top = vers.top + "px"; v.style.width = vers.width + "px";
+    v.innerHTML = dessin(op.illustration);
+    document.body.appendChild(v);
+    v.animate([{ transform: "translate(" + (de.left - vers.left) + "px, " + (de.top - vers.top) + "px) scale(" + de.width / vers.width + ")" }, { transform: "none" }],
+      { duration: 1100, easing: "cubic-bezier(.5, 0, .15, 1)", fill: "both" });
+    var sillage = setInterval(function () {
+      var r = v.getBoundingClientRect();
+      paillettes(r.left + r.width * Math.random(), r.top + r.height * (0.75 + 0.25 * Math.random()), 1);
+    }, 60);
+    setTimeout(function () { clearInterval(sillage); }, 800);
+    setTimeout(function () {
+      place.classList.remove("absent");
+      v.remove();
+      document.documentElement.classList.remove("spectacle");
+      verrou = false;
+    }, 1140);
+  }
+
+  function ecranRevelation(depuis) {
     etat.ecran = "revelation";
+    var plan = !calme && depuis ? depuis.querySelector(".plan svg") : null, vu = plan && plan.getBoundingClientRect();
+    if (vu && !vu.width) plan = null;
     montrer('<section class="planche" aria-labelledby="titre"><div class="corps"><div class="centre">' +
-      '<div class="ecrin entre"><span class="rayons" aria-hidden="true"></span><span class="onde" aria-hidden="true"></span><span class="flotte">' + boite("petite", false) + "</span></div>" +
+      '<div class="ecrin' + (plan ? "" : " entre") + '"><span class="rayons" aria-hidden="true"></span><span class="onde" aria-hidden="true"></span><span class="flotte">' + boite("petite", false) + "</span></div>" +
       '<h2 id="titre" class="entre" tabindex="-1" data-focus>' + esc(T.revelation.titre) + "</h2>" +
       '<p class="entre">' + esc(T.revelation.texte) + "</p>" +
       '<button type="button" class="btn entre" data-action="reveler">' + esc(T.revelation.bouton) + "</button>" +
       '<button type="button" class="lien entre" data-action="derniere">' + esc(T.revelation.retour) + "</button>" +
-      "</div></div>" + cartouche(CONFIG.cartouche.revelation) + "</section>", { fond: "nuit" });
+      "</div></div>" + cartouche(CONFIG.cartouche.revelation) + "</section>", plan ? { fond: "nuit", direct: true, garde: depuis, classe: "range", apres: function (p) { ranger(p, plan, vu); } } : { fond: "nuit" });
   }
   function detail(op) {
     return '<p class="accroche">' + esc(op.accroche) + "</p><p>" + esc(op.pourquoi) + "</p>" +
@@ -1117,13 +1363,13 @@ noscript p { max-width: 30rem; margin: 3rem auto; padding: 0 1.25rem; }
     });
     return lignes.map(function (l) { return '<p class="remarque">' + esc(l) + "</p>"; }).join("");
   }
-  function ecranResultat(retour, direct) {
+  function ecranResultat(retour, garde) {
     etat.ecran = "resultat";
     var g = etat.classement[0], autres = etat.classement.slice(1), j = CONFIG.joker;
     montrer('<section class="planche resultat" aria-labelledby="titre"><div class="corps">' +
       '<p class="surtitre entre"><span>' + esc(T.resultat.note) + "</span></p>" +
       '<h2 id="titre" class="entre" tabindex="-1" data-focus>' + esc(T.resultat.titre) + "</h2>" +
-      '<article class="laureat entre"><div class="dessin trace">' + dessin(g.illustration, g.dessinAlt) + "</div>" +
+      '<article class="laureat entre"><div class="dessin ' + (garde ? "absent" : "trace") + '">' + dessin(g.illustration, g.dessinAlt) + "</div>" +
       '<h3 class="dore">' + esc(g.nom) + "</h3>" + etoiles(g) +
       '<p class="lieu">' + esc(g.lieu) + '</p><p class="formule">' + esc(g.formule) + "</p>" +
       detail(g) + remarques(g) +
@@ -1132,7 +1378,7 @@ noscript p { max-width: 30rem; margin: 3rem auto; padding: 0 1.25rem; }
       '<h3 class="section entre">' + esc(T.resultat.autres) + "</h3>" +
       autres.map(function (op) {
         return '<details class="projet entre"><summary><span class="vignette">' + dessin(op.illustration) + "</span>" +
-          '<span class="titres"><strong>' + esc(op.nom) + "</strong><span>" + esc(op.lieu) + "</span><span>" + esc(op.formule) + "</span></span>" +
+          '<span class="titres"><strong>' + esc(op.nom) + "</strong><span>" + esc(op.lieu) + "</span><span>" + esc(op.formule + (op.etoiles ? ", " + T.resultat.etoiles : "")) + "</span></span>" +
           '<span class="plus" aria-hidden="true"></span></summary><div class="contenu">' + detail(op) +
           '<button type="button" class="btn contour" data-action="choisir" data-id="' + op.id + '" aria-label="' +
           attr(T.resultat.choisirAutre + " : " + op.nom) + '">' + esc(T.resultat.choisirAutre) + "</button></div></details>";
@@ -1142,7 +1388,7 @@ noscript p { max-width: 30rem; margin: 3rem auto; padding: 0 1.25rem; }
       '<span class="plus" aria-hidden="true"></span></summary><div class="contenu"><p>' + esc(j.texte) + "</p>" +
       '<button type="button" class="btn contour" data-action="choisir" data-id="joker">' + esc(j.bouton) + "</button></div></details>" +
       '<button type="button" class="lien entre" data-action="recommencer">' + esc(T.resultat.refaire) + "</button>" +
-      "</div>" + cartouche(CONFIG.cartouche.resultat) + "</section>", { retour: retour, direct: direct });
+      "</div>" + cartouche(CONFIG.cartouche.resultat) + "</section>", { retour: retour, direct: !!garde, garde: garde, classe: garde ? "accueille" : "" });
   }
 
   var formatJour = new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long" });
@@ -1165,23 +1411,23 @@ noscript p { max-width: 30rem; margin: 3rem auto; padding: 0 1.25rem; }
     var avecDates = !joker && CONFIG.effets.datesMax > 0;
     var sejours = avecDates ? prochainsSejours(op) : [];
     var milieu;
-    if (joker) milieu = '<p class="entre">' + esc(T.final.joker) + "</p>";
-    else if (!avecDates) milieu = '<p class="entre">' + esc(T.final.plusTard) + "</p>";
-    else if (!sejours.length) milieu = '<p class="entre">' + esc(T.final.aucune) + "</p>";
-    else milieu = '<p id="consigne" class="entre">' + esc(T.final.intro) + '</p><ul class="dates" aria-labelledby="consigne">' +
+    if (joker) milieu = '<p>' + esc(T.final.joker) + "</p>";
+    else if (!avecDates) milieu = '<p>' + esc(T.final.plusTard) + "</p>";
+    else if (!sejours.length) milieu = '<p>' + esc(T.final.aucune) + "</p>";
+    else milieu = '<p id="consigne">' + esc(T.final.intro) + '</p><ul class="dates" aria-labelledby="consigne">' +
       sejours.map(function (s) {
-        return '<li class="entre"><button type="button" class="reponse" data-action="date" aria-pressed="false"><span class="case" aria-hidden="true">' +
+        return '<li><button type="button" class="reponse" data-action="date" aria-pressed="false"><span class="case" aria-hidden="true">' +
           COCHE + "</span><span>" + esc(libelleSejour(s)) + "</span></button></li>";
       }).join("") + "</ul>";
-    montrer('<section class="planche" aria-labelledby="titre"><div class="corps">' +
-      '<h2 id="titre" class="entre" tabindex="-1" data-focus>' + esc(T.final.titre) + "</h2>" +
-      '<div class="choisi entre"><span class="vignette">' + dessin(op.illustration) + "</span>" +
-      '<span class="titres"><strong>' + esc(op.nom) + "</strong><span>" + esc(op.lieu) + "</span></span></div>" +
+    montrer('<section class="planche finale" aria-labelledby="titre"><span class="cadre" aria-hidden="true"></span><div class="corps">' +
+      '<div class="retenu entre"><div class="dessin trace">' + dessin(op.illustration) + "</div>" +
+      '<h2 id="titre" class="dore" tabindex="-1" data-focus>' + esc(op.nom) + '</h2><p class="lieu">' + esc(op.lieu) + "</p></div>" +
       '<p class="tampon' + (calme ? "" : " attend") + '">' + esc(T.final.tampon) + "</p>" +
-      milieu + visa() +
-      '<div class="actions' + (calme ? "" : " attend") + '"><button type="button" class="btn contour" data-action="revoir">' + esc(T.final.revoir) + "</button>" +
-      '<button type="button" class="lien" data-action="recommencer">' + esc(T.final.recommencer) + "</button></div>" +
-      "</div>" + cartouche(CONFIG.cartouche.final) + "</section>", { apres: signer });
+      visa() +
+      '<div class="actions' + (calme ? "" : " attend") + '"><h3>' + esc(T.final.titre) + "</h3>" + milieu +
+      '<div class="liens"><button type="button" class="lien" data-action="revoir">' + esc(T.final.revoir) + "</button>" +
+      '<button type="button" class="lien" data-action="recommencer">' + esc(T.final.recommencer) + "</button></div></div>" +
+      "</div></section>", { fond: "nuit", apres: signer });
   }
   /* La fin de la page : le mot de la fin s'il y en a un, puis la signature. Le tampon, lui, est posé sur le projet retenu. */
   function visa() {
@@ -1191,7 +1437,7 @@ noscript p { max-width: 30rem; margin: 3rem auto; padding: 0 1.25rem; }
       '<p class="signature"><span class="sr-only">' + esc("Signé " + CONFIG.de + ".") + '</span><span class="nom" aria-hidden="true">' + esc(CONFIG.de) + "</span>" +
       '<svg class="paraphe" viewBox="0 0 200 14" aria-hidden="true"><path pathLength="1" d="M2 9C40 2 70 13 104 7S170 3 198 8"/></svg></p></div>';
   }
-  /* Trois temps : le tampon tombe sur le projet ; puis, quand le bas de la page est à l'écran, le mot paraît et la signature s'écrit ; les boutons viennent en dernier. */
+  /* Trois temps : le tampon tombe sur le projet ; puis, quand le bas de la page est à l'écran, le mot paraît et la signature s'écrit ; la date et les liens viennent en dernier. */
   function signer(planche) {
     var tampon = planche.querySelector(".tampon.attend"), v = planche.querySelector(".visa.attend"), suite = planche.querySelector(".actions.attend");
     if (!v) return;
@@ -1287,9 +1533,10 @@ noscript p { max-width: 30rem; margin: 3rem auto; padding: 0 1.25rem; }
       Array.prototype.forEach.call(scene.querySelectorAll(".reponse"), function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
       btn.classList.add("vient");
       etinceler(c.x, c.y, 12);
+      if (!calme && i + 1 < CONFIG.questions.length) tracerPlan(scene.querySelector(".plan svg"), i + 1, CONFIG.questions.length);
       setTimeout(function () {
         verrou = false;
-        if (i + 1 < CONFIG.questions.length) ecranQuestion(i + 1); else ecranRevelation();
+        if (i + 1 < CONFIG.questions.length) ecranQuestion(i + 1); else ecranRevelation(scene.firstElementChild);
       }, calme ? 150 : 380);
     },
     /* Le paquet monte en scène, tremble et se dénoue ; le couvercle saute et le dessin du lauréat sort de la boîte dans un faisceau d'or. */
@@ -1301,7 +1548,7 @@ noscript p { max-width: 30rem; margin: 3rem auto; padding: 0 1.25rem; }
       if (calme) { verrou = false; ecranResultat(); return; }
       var planche = scene.firstElementChild, b = planche.querySelector(".boite"), ecrin = b.closest(".ecrin"), tresor = b.querySelector(".tresor");
       var plan = DESSINS[etat.classement[0].illustration] || DESSINS.feuille;
-      tresor.innerHTML = '<g transform="translate(-16 -100) scale(.85)">' + plan() + "</g>";
+      tresor.innerHTML = '<g transform="translate(-16 -100) scale(.85)"><path class="repere-dessin" d="M0 0H320V190H0Z" fill="none" stroke="none"/>' + plan() + "</g>";
       Array.prototype.forEach.call(tresor.querySelectorAll(".t"), function (el, i) { el.style.setProperty("--i", i); });
       window.scrollTo(0, 0);
       var r0 = b.getBoundingClientRect();
@@ -1337,12 +1584,7 @@ noscript p { max-width: 30rem; margin: 3rem auto; padding: 0 1.25rem; }
           setTimeout(function () { grandEclat(r.left + r.width * (0.18 + 0.32 * i), h.y + (i === 1 ? -34 : 6)); }, d);
         });
       }, 3250);
-      setTimeout(function () { eclairer(point(120, -20).y); }, 4450);
-      setTimeout(function () {
-        document.documentElement.classList.remove("spectacle");
-        verrou = false;
-        ecranResultat(false, true);
-      }, 4820);
+      setTimeout(function () { rejoindre(planche, tresor.querySelector(".repere-dessin")); }, 4450);
     },
     choisir: function (btn) { etat.choix = btn.dataset.id; ecranFinal(); },
     date: function (btn) {
