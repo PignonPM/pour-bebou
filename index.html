@@ -718,6 +718,29 @@ html.spectacle { overflow: hidden; }
 @keyframes tasser { from { transform: none; } 25% { transform: scale(1.05, .93); } to { transform: none; } }
 .range .entre { animation-delay: calc(1880ms + var(--e, 0) * 75ms); }
 .range h2::after { animation-delay: 2.2s; }
+/* De l'accueil à la présentation : la même boîte, qui glisse ; le reste arrive une fois qu'elle est passée */
+.depart { width: min(52vw, 12rem); margin: 0 auto 1.5rem; transform-origin: 0 0; }
+.depart .boite.petite { width: 100%; margin: 0; }
+.planche.glisse:not(.quitte), .planche.deploie:not(.quitte) { animation: none; }
+.glisse .depart { will-change: transform; }
+.glisse .flotte { animation-delay: 1.15s; }
+.glisse .entre { animation-delay: calc(640ms + var(--e, 0) * 95ms); }
+.accueil.quitte { animation: partir .3s ease-in both; }
+.accueil.quitte .boite { visibility: hidden; }
+.accueil.quitte .cote-l, .accueil.quitte .cote-t { visibility: visible; }
+/* De la présentation à la première question : la boîte se défait, son ruban devient les axes du plan */
+.intro.quitte { animation-duration: .28s; }
+.envol { position: fixed; z-index: 3; pointer-events: none; will-change: transform; }
+.envol .boite { width: 100%; }
+.envol .t { stroke-dasharray: 1 2; animation: filer .42s ease-in .8s both; }
+.envol .ruban { animation-duration: .34s; animation-delay: calc(400ms + var(--u, 0) * 90ms); }
+.envol .coeur, .envol .oeillet, .envol .scintille { animation: s-effacer .25s ease-in .45s both; }
+.fils { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; fill: none; stroke: var(--or); }
+.deploie .entre { animation-delay: calc(340ms + var(--e, 0) * 85ms); }
+.deploie .plan .trace { --retard: 1420ms; }
+.deploie .plan .trace .axe { animation: none; }
+.deploie .plan .trace .repere { animation-delay: 1.5s; }
+.sans-axes .axe { visibility: hidden; }
 /* Du paquet au résultat : le dessin voyage seul, la carte se forme autour de lui */
 .voyage { position: fixed; z-index: 3; pointer-events: none; transform-origin: 0 0; will-change: transform; }
 .voyage svg { animation: refroidir 1.1s ease-in-out both; }
@@ -1213,6 +1236,7 @@ noscript p { max-width: 30rem; margin: 3rem auto; padding: 0 1.25rem; }
   function ecranAccueil(opts) {
     opts = opts || {};
     etat.ecran = "accueil";
+    etat.dessine = performance.now() + (opts.lance ? 4300 : 1900);   // le moment où la boîte est entièrement tracée
     var A = T.accueil;
     montrer('<section class="planche accueil" aria-labelledby="titre"><span class="cadre" aria-hidden="true"></span><div class="corps">' +
       '<p class="surtitre centre entre"><span>' + esc(A.note) + "</span></p>" +
@@ -1222,14 +1246,16 @@ noscript p { max-width: 30rem; margin: 3rem auto; padding: 0 1.25rem; }
       '<span class="appel">' + esc(A.appel) + "</span></button>" +
       "</div></section>", { fond: "nuit", focus: opts.focus, lance: opts.lance, direct: opts.lance });
   }
-  function ecranIntro() {
+  function ecranIntro(depuis) {
     etat.ecran = "intro";
-    montrer('<section class="planche" aria-labelledby="titre"><div class="corps"><div class="centre">' +
-      '<div class="entre">' + boite("petite", false) + "</div>" +
+    var paquet = !calme && depuis && depuis.querySelector(".paquet .boite"), vu = paquet && paquet.getBoundingClientRect(), entier = etat.dessine && performance.now() > etat.dessine;
+    montrer('<section class="planche intro" aria-labelledby="titre"><div class="corps"><div class="centre">' +
+      '<div class="depart' + (vu ? "" : " entre") + '"><span class="flotte">' + boite("petite", false) + "</span></div>" +
       '<h2 id="titre" class="entre" tabindex="-1" data-focus>' + esc(T.intro.titre) + "</h2>" +
       '<p class="entre">' + esc(T.intro.texte) + "</p>" +
       '<button type="button" class="btn entre" data-action="commencer">' + esc(T.intro.bouton) + "</button>" +
-      "</div></div>" + cartouche(CONFIG.cartouche.intro) + "</section>", { fond: "nuit" });
+      "</div></div>" + cartouche(CONFIG.cartouche.intro) + "</section>",
+      vu ? { fond: "nuit", direct: true, garde: depuis, classe: "glisse", apres: function (p) { glisser(p, vu, entier); } } : { fond: "nuit" });
   }
   function etape(k, i) { return k < i ? "fait" : k === i ? "ici" : ""; }
   function corpsQuestion(i, retour) {
@@ -1242,19 +1268,21 @@ noscript p { max-width: 30rem; margin: 3rem auto; padding: 0 1.25rem; }
       }).join("") + "</div>" +
       (i > 0 ? '<button type="button" class="lien entre" data-action="precedente">' + esc(T.question.retour) + "</button>" : "") + "</div>";
   }
-  function ecranQuestion(i, retour) {
+  function ecranQuestion(i, retour, depuis) {
     etat.ecran = "question"; etat.q = i;
+    var colis = !calme && depuis && depuis.querySelector(".depart .boite"), vu = colis && colis.getBoundingClientRect();
     var n = CONFIG.questions.length, enPlace = scene.querySelector(".question:not(.sortie)");
     if (enPlace && !calme) { enchainer(enPlace, i, n, retour); return; }
     montrer('<section class="planche question" aria-labelledby="titre">' +
       '<div class="avance entre" role="img" aria-label="Question ' + (i + 1) + " sur " + n + '">' +
       CONFIG.questions.map(function (q, k) { return '<span class="' + etape(k, i) + '"></span>'; }).join("") + "</div>" +
-      corpsQuestion(i, retour) + planche(i, n, retour) + "</section>", { retour: retour });
+      corpsQuestion(i, retour) + planche(i, n, retour) + "</section>",
+      vu ? { direct: true, garde: depuis, classe: "deploie", apres: function (p) { deployer(p, colis, vu); } } : { retour: retour });
   }
   /* D'une question à l'autre, la planche reste : seul le texte change, et le plan gagne ou perd une couche sous les yeux. */
   function enchainer(section, i, n, retour) {
     var svg = section.querySelector(".plan svg"), avance = section.querySelector(".avance"), ancien = section.querySelector(".corps");
-    section.classList.remove("retour");
+    section.classList.remove("retour", "deploie");
     section.classList.add("suite");
     avance.setAttribute("aria-label", "Question " + (i + 1) + " sur " + n);
     Array.prototype.forEach.call(avance.children, function (s, k) { s.className = etape(k, i); });
@@ -1279,6 +1307,87 @@ noscript p { max-width: 30rem; margin: 3rem auto; padding: 0 1.25rem; }
     p.inert = true;
     Array.prototype.forEach.call(p.querySelectorAll("#titre"), function (e) { e.removeAttribute("id"); });
     setTimeout(function () { p.remove(); }, 700);
+  }
+  /* De l'accueil à la présentation : la même boîte prend son élan, monte et se fait plus petite, dans un sillage de paillettes. */
+  function glisser(p, vu, entier) {
+    var d = p.querySelector(".depart"), r = d.querySelector(".boite").getBoundingClientRect(), k = vu.width / r.width;
+    function pose(x, y, sx, sy) { return "translate(" + x + "px, " + y + "px) scale(" + sx + ", " + sy + ")"; }
+    var x = vu.left - r.left, y = vu.top - r.top, bas = vu.height * 0.94;
+    d.animate([
+      { transform: pose(x, y, k, k), easing: "cubic-bezier(.3, 0, .5, 1)" },
+      { transform: pose(x - vu.width * 0.015, y + bas * 0.05, k * 1.03, k * 0.95), offset: 0.15, easing: "cubic-bezier(.5, 0, .12, 1)" },
+      { transform: pose(0, 0, 1, 1) }
+    ], { duration: 1050, fill: "backwards" });
+    if (!entier) d.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260 });
+    etinceler(vu.left + vu.width / 2, vu.top + vu.height * 0.5, 14);
+    suivre(d, 160, 760);
+    setTimeout(function () {
+      if (!d.isConnected || p.classList.contains("quitte")) return;
+      var c = centre(d); etinceler(c.x, c.y, 10);
+    }, 900);
+  }
+  /* Des paillettes tombent derrière un dessin en mouvement. */
+  function suivre(el, debut, fin) {
+    setTimeout(function () {
+      var sillage = setInterval(function () {
+        if (!el.isConnected) { clearInterval(sillage); return; }
+        var r = el.getBoundingClientRect();
+        paillettes(r.left + r.width * (0.15 + 0.7 * Math.random()), r.top + r.height * (0.55 + 0.4 * Math.random()), 1);
+      }, 45);
+      setTimeout(function () { clearInterval(sillage); }, fin - debut);
+    }, debut);
+  }
+  /* De la présentation à la première question : la boîte descend à la place du plan, son nœud se défait, et la croix du ruban
+     se soulève, se met à plat et s'écarte pour devenir les axes du plan. Le miroir du dernier passage, où le plan se range dans la boîte. */
+  var AXES = [[33, 14, 33, 150], [122, 14, 122, 150], [287, 14, 287, 150], [21, 25, 298, 25], [21, 139, 298, 139]];
+  function deployer(p, colis, vu) {
+    var svg = p.querySelector(".plan svg"), place = svg.getBoundingClientRect();
+    if (!place.width) return;   // téléphone trop petit pour le plan : la boîte s'efface avec sa planche
+    colis.style.visibility = "hidden";
+    p.classList.add("sans-axes");
+    var u = vu.width / 240, k0 = Math.min(place.width / 300, place.height / 164);
+    var dy = Math.min(place.bottom - 80 * k0 - (vu.top + 122 * u), hauteur() - 8 - (vu.top + 236 * u));
+    var v = document.createElement("div");
+    v.className = "envol";
+    v.setAttribute("aria-hidden", "true");
+    v.style.left = vu.left + "px"; v.style.top = vu.top + "px"; v.style.width = vu.width + "px";
+    v.innerHTML = boite("", false);
+    document.body.appendChild(v);
+    v.animate([{ transform: "none", easing: "cubic-bezier(.3, 0, .5, 1)" }, { transform: "translateY(-9px)", offset: 0.16, easing: "cubic-bezier(.5, 0, .15, 1)" }, { transform: "translateY(" + dy + "px)" }], { duration: 860, fill: "forwards" });
+    suivre(v, 140, 700);
+    var fils = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    fils.setAttribute("class", "fils");
+    fils.setAttribute("aria-hidden", "true");
+    fils.innerHTML = "<g>" + AXES.map(function () { return "<line/>"; }).join("") + "</g>";
+    var DEBUT = 720, DUREE = 820, X = 159.5, Y = 82, t0 = performance.now(), semees = 0;
+    function mele(a, b, q) { return a + (b - a) * q; }
+    function doux(q) { q = Math.max(0, Math.min(1, q)); return q < 0.5 ? 4 * q * q * q : 1 - Math.pow(2 - 2 * q, 3) / 2; }
+    function image(t) {
+      if (!p.isConnected) { v.remove(); fils.remove(); return; }
+      var q = (t - t0 - DEBUT) / DUREE;
+      if (q >= 0) {
+        if (!fils.isConnected) document.body.appendChild(fils);
+        var e = doux(q), s = doux((q - 0.22) / 0.78), r = svg.getBoundingClientRect(), k = Math.min(r.width / 300, r.height / 164);
+        // la matrice du dessin : posée sur le couvercle au départ, à plat sur le papier à l'arrivée
+        var a = mele(0.2423 * u, k, e), b = mele(0.1212 * u, 0, e), c = mele(-0.2423 * u, 0, e), d = mele(0.1212 * u, k, e);
+        var cx = mele(vu.left + 120 * u, r.left + (r.width - 300 * k) / 2 + (X - 4) * k, e);
+        var cy = mele(vu.top + dy + 122 * u, r.bottom - (162 - Y) * k, e) - Math.sin(Math.PI * Math.min(1, e)) * 26;
+        var trait = mele(8.9 * u, 0.8 * k, 1 - Math.pow(1 - e, 3)), vide = 3 * k * s;
+        fils.firstChild.setAttribute("opacity", mele(0.5, 0.7, e) + 0.3 * Math.sin(Math.PI * Math.min(1, e)));
+        fils.firstChild.setAttribute("stroke-width", trait);
+        fils.firstChild.setAttribute("stroke-dasharray", [11 * k, vide, 2.5 * k, vide].join(" "));
+        AXES.forEach(function (f, i) {
+          var debout = i < 3, x1 = mele(debout ? X : X - 157, f[0], s), x2 = mele(debout ? X : X + 157, f[2], s), y1 = mele(debout ? Y - 157 : Y, f[1], s), y2 = mele(debout ? Y + 157 : Y, f[3], s), l = fils.firstChild.children[i];
+          l.setAttribute("x1", cx + a * (x1 - X) + c * (y1 - Y)); l.setAttribute("y1", cy + b * (x1 - X) + d * (y1 - Y));
+          l.setAttribute("x2", cx + a * (x2 - X) + c * (y2 - Y)); l.setAttribute("y2", cy + b * (x2 - X) + d * (y2 - Y));
+          if (q > 0.2 && q < 0.95 && (semees++ % 9) === 0) paillettes(+l.getAttribute(semees % 2 ? "x1" : "x2"), +l.getAttribute(semees % 2 ? "y1" : "y2"), 1);
+        });
+      }
+      if (q < 1) { requestAnimationFrame(image); return; }
+      p.classList.remove("sans-axes");   // les vrais axes du plan prennent le relais, exactement au même endroit
+      fils.remove(); v.remove();
+    }
+    requestAnimationFrame(image);
   }
   /* Le plan des questions se replie là où il est, la boîte se dessine autour, il s'y range, le couvercle se pose et la boîte monte à sa place. */
   function ranger(p, plan, vu) {
@@ -1539,8 +1648,8 @@ noscript p { max-width: 30rem; margin: 3rem auto; padding: 0 1.25rem; }
       eclairer(hauteur() / 2);
       setTimeout(function () { verrou = false; ecranAccueil({ lance: true }); }, 380);
     },
-    ouvrir: function () { ecranIntro(); },
-    commencer: function () { ecranQuestion(0); },
+    ouvrir: function () { ecranIntro(scene.firstElementChild); },
+    commencer: function () { ecranQuestion(0, false, scene.firstElementChild); },
     precedente: function () { ecranQuestion(etat.q - 1, true); },
     derniere: function () { ecranQuestion(CONFIG.questions.length - 1, true); },
     repondre: function (btn) {
